@@ -6,8 +6,9 @@ import "../../services"
 import Quickshell.Hyprland
 import "../../components"
 
-// One window as a tile (block + app icon), placed over the grid at its scaled
-// on-screen position. It is its own drag source: pull it onto another cell (or an
+// One window as a tile (block + app icon, or its live capture with
+// `appearance.windows` on), placed over the grid at its scaled on-screen
+// position. It is its own drag source: pull it onto another cell (or an
 // activity chip) to move the window; afterwards the position bindings come
 // back and it glides to wherever Hyprland put it.
 Item {
@@ -114,6 +115,9 @@ Item {
         appClass: root.cls
         active: root.modelData.activated
         iconMax: 64
+        toplevel: root.modelData.wayland
+        capture: root.overview.active
+        soften: true
     }
     // pressed / hovered / dragged, over the tile
     Rectangle {

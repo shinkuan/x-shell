@@ -24,8 +24,9 @@ mid-drag shows that activity without moving the desktop.
   there, its `DropArea` makes it a drop target while a preview is dragged
   (`overview.dropCell`). Nothing reacts to plain hovering — the pointer only
   clicks and drags.
-- `WindowPreview` is one window as a tile (block + app icon, no capture), drawn in a layer over the *whole* grid, not
-  inside a cell. Its position comes from bindings on the toplevel's
+- `WindowPreview` is one window as a tile (`ui/AppTile`: block + app icon,
+  or the window's live capture with `appearance.windows` on), drawn in a
+  layer over the *whole* grid, not inside a cell. Its position comes from bindings on the toplevel's
   `lastIpcObject` (`at` / `size`, relative to the window's own monitor,
   scaled by `previewScale` and clamped into its cell), so a window that moves
   glides to its new place. The preview is its own drag source
@@ -45,7 +46,10 @@ mid-drag shows that activity without moving the desktop.
   keeps delegates for values that stay in the list, which is what lets a
   drag survive an activity switch: the dragged toplevel is always kept, and
   hovering an activity chip (a `DropArea`) switches the shown activity.
-- Captures are plain `ScreencopyView`s with a 1 px `MultiEffect` blur on
-  top; no opaque backing, so a translucent window shows the cell colour
-  through. The app icon sits centred on every preview.
+- Captures (`appearance.windows`) are plain `ScreencopyView`s over the
+  tile's block, with a 1 px `MultiEffect` blur on top against aliasing; they
+  run only while the overview is active. Until the first frame arrives (or
+  if none does) the tile shows its block and centred icon; with the picture
+  in, the icon moves to a label in the corner, and a translucent window
+  shows the block through.
 - Stacking: pinned above floating above tiled, most recently focused on top.

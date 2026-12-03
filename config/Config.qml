@@ -122,6 +122,7 @@ Singleton {
                 property string type: "geometric"   // geometric | industrial | technical
                 property bool glyph: true       // the activity letter drawn on the wallpaper
                 property bool zh: false         // the Traditional Chinese annotations next to the labels
+                property bool windows: false    // the deck card and the overview show what windows show, not tiles
             }
             property JsonObject animation: JsonObject {
                 property real scale: 0.8

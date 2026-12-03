@@ -8,7 +8,8 @@ import "../wall"
 
 // The desktop as a picture the camera can move: the drawn wallpaper and every
 // window on this monitor's workspace as a tile at its real place and size, so
-// the gaps on the card are the gaps on the screen. Tiles exist only while
+// the gaps on the card are the gaps on the screen; with `appearance.windows`
+// on, each tile carries the window's live capture. Tiles exist only while
 // `live`, i.e. while the deck is up.
 Item {
     id: root
@@ -60,6 +61,8 @@ Item {
                 active: modelData.activated
                 hair: root.hair
                 iconMax: 96 * root.hair
+                toplevel: modelData.wayland
+                capture: root.live
             }
         }
     }

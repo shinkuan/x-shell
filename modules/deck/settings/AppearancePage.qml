@@ -293,14 +293,31 @@ Item {
                     onToggled: ShellState.toggle("deskLyrics")
                 }
             }
-            Level {
+            // the check sits on the left column's third row
+            Item {
                 width: (parent.width - 48) / 2
-                title: "MOTION · 0 = OFF"
-                zh: "動畫速度"
-                readout: Config.animSpeed.toFixed(1)
-                segments: 20
-                value: Config.animSpeed / 2
-                onPicked: v => Config.setValue("animation", "scale", Math.round(v * 20) / 10)
+                height: windows.y + windows.height
+
+                Level {
+                    width: parent.width
+                    title: "MOTION · 0 = OFF"
+                    zh: "動畫速度"
+                    readout: Config.animSpeed.toFixed(1)
+                    segments: 20
+                    value: Config.animSpeed / 2
+                    onPicked: v => Config.setValue("animation", "scale", Math.round(v * 20) / 10)
+                }
+                Check {
+                    id: windows
+
+                    y: 2 * height
+                    width: parent.width
+                    title: "WINDOW CONTENT"
+                    zh: "視窗內容"
+                    note: "LIVE PICTURES OF THE WINDOWS IN THE DECK AND THE OVERVIEW"
+                    on: Config.appearance.windows
+                    onToggled: Config.setValue("appearance", "windows", !Config.appearance.windows)
+                }
             }
         }
     }

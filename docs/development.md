@@ -78,8 +78,9 @@ in `hypr/scheme/current.lua`). Without it the shell itself is unaffected.
   the bar's network icon.
 - `modules/deck/` — the deck overlay (`Deck.qml`): a `view` state
   (`deck`, `dashboard`, `settings`, `player`, `overview`) moves one camera —
-  the desktop composite (`Desk.qml`: `WallContent` plus a `ScreencopyView`
-  per window) — between card rects. The deck lays the grid, `DeckSystem`,
+  the desktop composite (`Desk.qml`: `WallContent` plus an `AppTile` per
+  window, carrying its live capture with `appearance.windows` on) — between
+  card rects. The deck lays the grid, `DeckSystem`,
   `DeckQuick`, the launcher `Shelf` and `DeckPlaying` around the card; the
   stations (`Dashboard`, `Settings` with its pages in `settings/`, `Player`)
   sit behind `Loader`s that are active only while shown, so their scans and
@@ -157,6 +158,7 @@ copy it to `config.json` to start.
 |---|---|
 | `appearance.style` | `lab` (default) — the design the rail, deck, stations, OSD, lock and notifications are drawn in. The older values (`rim`, `ledger`, `capsule`, `signal`, `poster`, `frame`, `classic`) are still accepted but only change the parts built on `config/Theme.qml` (popouts, summon) |
 | `appearance.mode`, `appearance.accent`, `appearance.type`, `appearance.glyph` | `paper` / `ink`; `lime`, `cyan`, `magenta`, `amber`, `violet`; `geometric` (Montserrat + JetBrains Mono), `industrial` (IBM Plex Sans Condensed + Plex Mono), `technical` (Chakra Petch + JetBrains Mono; falls back to Plex when not installed); the activity letter on the wallpaper. All four are on the settings station's APPEARANCE page and on `theme mode/accent/type` |
+| `appearance.windows` | the deck card and the overview show each window's live capture instead of a block with its icon (default `false`, on the APPEARANCE page). Captures run only while those are open and hold two buffers of the window's full size in GPU memory each — a few hundred MiB for an activity with eight 4K windows |
 | `appearance.zh` | the Traditional Chinese annotations next to the labels (`DASHBOARD · 儀表板`); off by default, on the APPEARANCE page |
 | `appearance.opacity` | panel alpha multiplier (default `1`) for the Theme-built panels (popouts, summon); below 1 the Hyprland blur shows through. The blur rule in `hyprland/rules.lua` only blurs pixels above alpha 0.5, so keep it above that |
 | `animation.scale` | multiplier for all animation durations |
