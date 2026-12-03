@@ -284,6 +284,14 @@ Item {
                     on: ShellState.desktopClock
                     onToggled: ShellState.toggle("desktopClock")
                 }
+                Check {
+                    width: parent.width
+                    title: "DESK LYRICS"
+                    zh: "桌面歌詞"
+                    note: "THE SYNCED LINE ON THE WALLPAPER WHILE MUSIC PLAYS"
+                    on: ShellState.deskLyrics
+                    onToggled: ShellState.toggle("deskLyrics")
+                }
             }
             Level {
                 width: (parent.width - 48) / 2

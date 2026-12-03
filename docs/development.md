@@ -45,7 +45,10 @@ in `hypr/scheme/current.lua`). Without it the shell itself is unaffected.
   the accent changes, so terminals, GTK/Qt apps and Hyprland's borders
   follow; borders are set at once with `hyprctl eval`, and writing the hypr
   scheme file also makes Hyprland auto-reload), `Players` (Mpris), `Lyrics` (LRCLIB synced lyrics for the
-  active player, cached per track; created on first use), `Sys` (host,
+  active player, cached per track; created on first use; also the position
+  and line the desk lyrics on the wallpaper read, polled only while they can
+  show), `Covered` (the workspaces a tiled or fullscreen window fills, so the
+  wallpaper is hidden; tracked only while the desk lyrics are on), `Sys` (host,
   kernel, uptime), `MonitorWorkspace` (a monitor's workspace, held over the
   null Quickshell reports right after a focus change across monitors — use
   it instead of `HyprlandMonitor.activeWorkspace`), `Polkit`, `Requests`
@@ -165,7 +168,7 @@ copy it to `config.json` to start.
 | `idle.inhibitWhenAudio`, `idle.joystickHold` | inhibit while audio plays; seconds to hold after controller input |
 | `actionPrefix`, `calcPrefix`, `clipPrefix`, `emojiPrefix`, `emojiFile`, `fuzzy`, `showDangerous`, `actions` | launcher behaviour and the action list (`name`, `icon`, `description`, `command`, `dangerous`, `enabled`; `@mode` / `@accent` / `@type` (the look, as on the APPEARANCE page) / `@hdr` / `@settings` (the settings station) / `@config` (config.json) are built-in commands; `@hdr` (or typing `>hdr`) lists the HDR-capable monitors, focused one first, and Enter toggles one) |
 | `lock.pam`, `lock.pamDir` | PAM service the lock authenticates against (default `login`) and the directory it is read from (empty = `/etc/pam.d`; nested tests point it at a `pam_permit` copy) |
-| `player.lyrics` | synced lyrics in the player station (default `true`). The lookup sends the track's title, artist, album and length to `lrclib.net` |
+| `player.lyrics` | synced lyrics in the player station and, with DESK LYRICS on, on the wallpaper (default `true`). The lookup sends the track's title, artist, album and length to `lrclib.net` |
 | `screenshot.directory` | relative to `$HOME` |
 | `resources.interval` | background poll interval in ms |
 | `brightness.external`, `brightness.step` | use ddcutil for external displays; key step in percent |
@@ -246,7 +249,7 @@ TZID/UTC times to local time.
 `clipboard` (toggle/open/close), `lock`
 (lock/isLocked), `osd` (display <label> <icon> <value> — for scripts with
 values of their own), `bar` (toggle/pin/unpin/isPinned — the rail),
-`desktopClock`, `audio`, `brightness`,
+`desktopClock`, `deskLyrics` (toggle/enable/disable/isEnabled), `audio`, `brightness`,
 `idle` (toggle/enable/disable/isEnabled/isInhibited/activity), `gameMode`
 (toggle/enable/disable/isEnabled), `notifs`
 (clear/toggleDnd/dnd), `launcher` (toggle/open/close/search/clipboard),

@@ -23,6 +23,11 @@ Item {
     readonly property int screenNo: Quickshell.screens.indexOf(root.screen) + 1
     readonly property real railX: 400
     readonly property real ruleY: height - 240
+    // the lyric band: drawn here unless `lyrics` is off (the wallpaper itself
+    // leaves it to a surface of its own, see Wall); it ends at the clock
+    property bool lyrics: true
+    readonly property real bandEnd: deskClock.visible ? deskClock.x - 96 : width - 64
+    readonly property bool bare: !Covered.ids[onScreen.id]
 
     function p2(n: int): string {
         return String(n).padStart(2, "0");
@@ -331,6 +336,8 @@ Item {
 
     // the desktop clock
     Column {
+        id: deskClock
+
         visible: ShellState.desktopClock
         anchors.right: parent.right
         anchors.rightMargin: 64
@@ -387,6 +394,15 @@ Item {
             anchors.right: parent.right
             text: `UPTIME ${Sys.uptime} · ${Sys.kernel}`
         }
+    }
+
+    // the synced line, in the band under the rule from the rail to the clock
+    DeskLyrics {
+        on: root.lyrics
+        railX: root.railX
+        ruleY: root.ruleY
+        end: root.bandEnd
+        bare: root.bare
     }
 
     Item {
